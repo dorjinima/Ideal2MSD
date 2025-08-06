@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Office Management System</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="user.css">
+  <link rel="stylesheet" href="hotel.css">
+  <link rel="stylesheet" href="groupchart.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="v.css">
+</head>
+
+<body>
+  <div class="main-container">
+    <aside class="sidebar">
+      <h2>IDEAL-T-MSD</h2>
+      <hr>
+      <ul>
+        <li onclick="showSection('dashboard')" data-section="dashboard">
+          <span class="material-icons">dashboard</span> Dashboard
+        </li>
+        <li onclick="showSection('user1ManageUsers')" data-section="user1ManageUsers">
+          <span class="material-icons">group</span> Manage Users
+        </li>
+        <li onclick="requestPinAndShow('hotelSection')">
+          <span class="material-icons">hotel</span> Manage Hotels
+        </li>
+        <li onclick="requestPinAndShow('carSection')" class="active">
+          <span class="material-icons">directions_car</span> Manage Vehicles
+        </li>
+        <li onclick="requestPinAndShow('guideSection')">
+          <span class="material-icons">emoji_people</span> Manage Guides
+        </li>
+        <li onclick="requestPinAndShow('groupChart')">
+          <span class="material-icons">groups</span> Group Chart
+        </li>
+        <li onclick="requestPinAndShow('sanagayAccountant')">
+          <span class="material-icons">account_balance</span> Accountant Section
+        </li>
+      </ul>
+    </aside>
+    <main class="dashboard">
+      <!-- DASHBOARD SECTION -->
+      <section id="dashboard" class="section">
+        <center>
+          <h1>Dashboard</h1>
+        </center>
+        <hr>
+        <div class="cards">
+          <div class="card blue">
+            <h3>1083</h3>
+            <p>Hotels</p>
+          </div>
+          <div class="card green">
+          </div>
+          <div class="card orange">
+            <h3>1665</h3>
+            <p>Reservations</p>
+          </div>
+          <div class="card red">
+            <h3>54</h3>
+            <p>Blockings</p>
+          </div>
+          <div class="card teal">
+            <h3>22</h3>
+            <p>Re-Confirmations</p>
+          </div>
+        </div>
+        <hr>
+        <div style="width: 90%; max-width: 800px; margin: 2rem auto;">
+          <canvas id="incomeExpenseChart"></canvas>
+          <div id="contentArea"></div>
+      </section>
+
+      <!-- MANAGE USERS ACCOUNT -->
+      <section id="user1ManageUsers" class="section">
+        <h2 class="section-title">
+          <span class="material-icons">manage_accounts</span> Manage Users
+        </h2>
+        <button id="user1AddBtn" class="btn btn-primary">Add New User</button>
+
+        <!-- User Form -->
+        <div class="user1-form-container" style="display: none;">
+          <div class="1-form-card">
+            <div class="2-form-grid">
+              <div class="3-form-group">
+                <label for="user1FullName">Full Name <span>*</span></label>
+                <input type="text" id="user1FullName" placeholder="Nima Dorji" required />
+              </div>
+              <div class="1-form-group">
+                <label for="user1Email">Email Address <span>*</span></label>
+                <input type="email" id="user1Email" placeholder="email@example.com" required />
+              </div>
+              <div class="1-form-group">
+                <label for="user1Phone">Phone Number</label>
+                <input type="tel" id="user1Phone" placeholder="+975-XXXXXXX" />
+              </div>
+              <div class="1-form-group">
+                <label for="user1Username">Username <span>*</span></label>
+                <input type="text" id="user1Username" placeholder="username" required />
+              </div>
+              <div class="2-form-group">
+                <label for="user1Password">Password <span>*</span></label>
+                <div class="password-wrapper">
+                  <input type="password" id="user1Password" placeholder="Create password" required />
+                  <button type="button" class="toggle-password" id="user1TogglePassword"
+                    aria-label="Toggle Password Visibility">
+                    <span class="material-icons">visibility</span>
+                  </button>
+                </div>
+                <div class="checkbox-inline">
+                  <input type="checkbox" id="user1ShowPassword" />
+                  <label for="user1ShowPassword">Show Password</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Access Permissions -->
+            <div class="5-form-group full-width">
+              <hr />
+              <center><label>ACCESS PERMISSIONS <span>*</span></label></center>
+              <hr />
+              <div class="permissions">
+                <span id="user1SelectAll" class="select-all" tabindex="0" role="button"
+                  aria-label="Select All Permissions">Select All</span>
+                <div class="checkbox-grid">
+                  <label><input type="checkbox" id="user1AccessDashboard" /> Dashboard</label>
+                  <label><input type="checkbox" id="user1AccessReservations" /> Manage Reservations</label>
+                  <label><input type="checkbox" id="user1AccessVehicles" /> Manage Vehicles</label>
+                  <label><input type="checkbox" id="user1AccessHotels" /> Manage Hotels</label>
+                  <label><input type="checkbox" id="user1ManageOperation" /> Manage Operation</label>
+                  <label><input type="checkbox" id="user1ReservationManager" /> Reservation Manager</label>
+                  <label><input type="checkbox" id="user1ReservationAssociates" /> Reservation Associates</label>
+                  <label><input type="checkbox" id="user1AccountantSector" /> Accountant Sector</label>
+                  <label><input type="checkbox" id="user1ProfileAccess" /> User Profile</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status Toggle -->
+            <div class="6-form-group status-toggle">
+              <label for="user1StatusToggle">Account Status:</label>
+              <label class="switch">
+                <input type="checkbox" id="user1StatusToggle" checked />
+                <span class="slider round"></span>
+              </label>
+              <span id="user1StatusText">Active</span>
+            </div>
+
+            <!-- Actions -->
+            <div class="7-form-actions">
+              <button class="2-btn btn-danger" type="button" aria-label="Cancel User Form">
+                <span class="material-icons">close</span> Cancel
+              </button>
+              <button class="5-btn btn-success" id="user1SaveBtn" type="button" aria-label="Save User">
+                <span class="material-icons">save</span> Save User
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Table -->
+        <div class="table-wrapper">
+          <table class="user1-table" aria-label="User Accounts Table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="user1TableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MANAGE CAR SECTION -->
+      <section id="carSection" class="section">
+        <h2 class="section-title">
+          <span class="material-icons">directions_car</span>
+          Manage Car
+        </h2>
+        <hr>
+
+        <!-- Search and Add Button Row -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div style="display: flex; gap: 12px;">
+            <input type="text" id="searchCar" placeholder="Search car by driver name or plate no..."
+              style="padding: 10px 14px; font-size: 15px; border-radius: 6px; border: 1.8px solid #ccc; width: 300px;" />
+            <button type="button" id="searchCarBtn" class="carbhty">Search</button>
+          </div>
+          <button id="carBtn" class="carbhty" type="button">Add New Car</button>
+        </div>
+
+        <!-- Car Form -->
+        <form id="carForm" class="car-bht" novalidate>
+          <!-- Basic Info Grid -->
+          <div class="car-grid">
+            <div class="car-group">
+              <label for="carPlate">Car No. / Plate No.</label>
+              <input type="text" id="carPlate" name="carPlate" required autocomplete="off" />
+            </div>
+
+            <div class="car-group">
+              <label for="carType">Car Type</label>
+              <select id="carType" name="carType" required>
+                <option>Car</option>
+                <option>Van</option>
+                <option>Bus</option>
+                <option>SUV</option>
+                <option>Luxury</option>
+              </select>
+            </div>
+
+            <div class="car-group">
+              <label for="carSeat">Seating Capacity</label>
+              <input type="number" id="carSeat" name="carSeat" min="1" autocomplete="off" />
+            </div>
+
+            <div class="car-group">
+              <label for="carColor">Color</label>
+              <input type="text" id="carColor" name="carColor" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Next 4 Fields in a Line -->
+          <div class="four-in-line">
+            <div class="car-group">
+              <label for="carDriver">Driver Name</label>
+              <input type="text" id="carDriver" name="carDriver" autocomplete="off" />
+            </div>
+
+            <div class="car-group">
+              <label for="carPhone">Driver Phone</label>
+              <input type="text" id="carPhone" name="carPhone" autocomplete="off" />
+            </div>
+
+            <div class="car-group">
+              <label for="carStatus">Car Status</label>
+              <select id="carStatus" name="carStatus">
+                <option>Available</option>
+                <option>On Trip</option>
+                <option>Under Maintenance</option>
+              </select>
+            </div>
+
+            <div class="car-group">
+              <label for="carRegisteredDate">Registered Date</label>
+              <input type="date" id="carRegisteredDate" name="carRegisteredDate" required />
+            </div>
+          </div>
+
+          <!-- Form Buttons -->
+          <div class="form-buttons">
+            <button type="button" class="cancel-btn">Cancel</button>
+            <button type="submit" class="save-btn">Save</button>
+          </div>
+        </form>
+
+        <!-- Car Data Table -->
+        <div class="car-table-container">
+          <table class="car-table">
+            <thead>
+              <tr>
+                <th>SI NO</th>
+                <th>Plate No.</th>
+                <th>Type</th>
+                <th>Seats</th>
+                <th>Color</th>
+                <th>Driver</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Registered</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="carTableBody">
+              <!-- Dynamic Rows -->
+            </tbody>
+          </table>
+          <div class="nextandpreviousbht">
+            <button id="prevPageBtn" class="btn btn-outline-secondary">Previous</button>
+            <button id="nextPageBtn" class="btn btn-outline-secondary">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!--MANAGE GUIDE SECTION-->
+      <section id="guideSection" class="section">
+        <h2 class="section-title">
+          <span class="material-icons">badge</span>
+          Manage Guide
+        </h2>
+        <hr>
+        <!-- Search and Add Button Row -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div style="display: flex; gap: 12px;">
+            <input type="text" id="searchGuide" placeholder="Search guide by name..."
+              style="padding: 10px 14px; font-size: 15px; border-radius: 6px; border: 1.8px solid #ccc; width: 300px;" />
+            <button type="button" id="searchGuideBtn" class="guidebhty">Search</button>
+          </div>
+          <button id="guideBtn" class="guidebhty" type="button">Add New Guide</button>
+        </div>
+        <form id="guideForm" class="guide-bht" novalidate>
+          <!-- Other guide info fields (first 4) stay in the existing grid -->
+          <div class="guide-grid">
+            <div class="guide-group">
+              <label for="guideName">Guide Name</label>
+              <input type="text" id="guideName" name="guideName" required autocomplete="off" />
+            </div>
+
+            <div class="guide-group">
+              <label for="guideSpecialize">Specialize</label>
+              <select id="guideSpecialize" name="guideSpecialize">
+                <option>Culture</option>
+                <option>Trekking</option>
+                <option>Bird Watching</option>
+                <option>Flora & Fauna</option>
+                <option>Photography</option>
+              </select>
+            </div>
+
+            <div class="guide-group">
+              <label for="guideGender">Gender</label>
+              <select id="guideGender" name="guideGender" required>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="guide-group">
+              <label for="guideLanguage">Languages Spoken</label>
+              <input type="text" id="guideLanguage" name="guideLanguage" autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Wrap these 4 fields in one line -->
+          <div class="four-in-line">
+            <div class="guide-group">
+              <label for="guideLicense">Guide License No.</label>
+              <input type="text" id="guideLicense" name="guideLicense" autocomplete="off" />
+            </div>
+
+            <div class="guide-group">
+              <label for="guidePhone">Phone Number</label>
+              <input type="text" id="guidePhone" name="guidePhone" autocomplete="off" />
+            </div>
+
+            <div class="guide-group">
+              <label for="guideEmail">Mail Address</label>
+              <input type="email" id="guideEmail" name="guideEmail" autocomplete="off" />
+            </div>
+
+            <div class="guide-group">
+              <label for="guideJoinDate">Date of Join</label>
+              <input type="date" id="guideJoinDate" name="guideJoinDate" required />
+            </div>
+          </div>
+
+          <!-- Form Buttons -->
+          <div class="form-buttons">
+            <button type="button" class="cancel-btn">Cancel</button>
+            <button type="submit" class="save-btn">Save</button>
+          </div>
+        </form>
+        <!-- Guide Data Table -->
+        <div class="guide-table-container">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>SI NO</th>
+                <th>Name</th>
+                <th>Specialize</th>
+                <th>Gender</th>
+                <th>Language</th>
+                <th>License</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Date Of Join</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="guideTableBody">
+              <!-- Dynamic Rows -->
+            </tbody>
+          </table>
+          <div class="nextandpreviousbht">
+            <button id="prevPageBtn" class="btn btn-outline-secondary">Previous</button>
+            <button id="nextPageBtn" class="btn btn-outline-secondary">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANAGE HOTEL SECTION -->
+      <section id="hotelSection" class="section">
+        <h2 class="section-title">
+          <span class="material-icons">manage_accounts</span>
+          Manage Hotel
+        </h2>
+        <hr>
+
+        <!-- Search and Add Button Row -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div style="display: flex; gap: 12px;">
+            <input type="search" id="hotel-search-input" name="searchHotel" placeholder="Search hotel by name..."
+              autocomplete="off" aria-label="Search hotel by name"
+              style="padding: 10px 14px; font-size: 15px; border-radius: 6px; border: 1.8px solid #ccc; width: 300px;" />
+            <button type="button" id="hotel-search-btn" class="Hotelbhty">Search</button>
+          </div>
+          <button id="hotel-add-btn" class="Hotelbhty" type="button">Add New Hotel</button>
+        </div>
+
+        <!-- Hotel Form -->
+        <form id="hotel-form" class="hotel-bht" novalidate style="display:none;">
+          <!-- Hotel Basic Info -->
+          <div class="hotel-grid">
+            <div class="hotel-group">
+              <label for="hotelName1">Hotel Name</label>
+              <input type="text" id="hotelName1" name="hotelName1" placeholder="Enter hotel name" required
+                autocomplete="off" />
+            </div>
+
+            <div class="hotel-group">
+              <label for="hotelLocation2">Hotel Location</label>
+              <select id="hotelLocation2" name="hotelLocation2" required>
+                <option value="" disabled selected>Select a location</option>
+                <option>Thimphu</option>
+                <option>Paro</option>
+                <option>Punakha</option>
+                <option>Wangdue Phodrang</option>
+                <option>Phuentsholing</option>
+                <option>Haa</option>
+                <option>Trongsa</option>
+                <option>Bumthang</option>
+                <option>Gangtey/Phobjikha</option>
+                <option>Mongar</option>
+                <option>Lhuentse</option>
+                <option>Trashigang</option>
+                <option>Trashi Yangtse</option>
+                <option>Samdrup Jongkhar</option>
+                <option>Sarpang</option>
+                <option>Tsirang</option>
+                <option>Zhemgang</option>
+                <option>Dagana</option>
+                <option>Gasa</option>
+                <option>Samtse</option>
+                <option>Pemagatshel</option>
+              </select>
+            </div>
+
+            <div class="hotel-group">
+              <label for="hotelTCB4">TCB Rating</label>
+              <select id="hotelTCB4" name="hotelTCB" autocomplete="off">
+                <option>1 Star</option>
+                <option>2 Star</option>
+                <option>3 Star</option>
+                <option>4 Star</option>
+                <option>5 Star</option>
+                <option>Farmhouse</option>
+                <option>Village Home-Stay</option>
+                <option>Guest-House</option>
+                <option>Heritage-Hotel</option>
+                <option>UnRated</option>
+              </select>
+            </div>
+
+            <div class="hotel-group">
+              <label for="hotelOurCategory5">Our Categorization</label>
+              <input type="text" id="hotelOurCategory5" name="ourCategory5" placeholder="e.g. 3 Star"
+                autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Email Contacts -->
+          <div class="hotel-grid">
+            <div class="hotel-group">
+              <h4>Email Contacts</h4>
+              <div class="hotel-row">
+                <div class="hotel-cell">
+                  <input type="text" name="emailName[]" placeholder="Enter Address" autocomplete="off" />
+                </div>
+                <div class="hotel-cell">
+                  <input type="email" name="email[]" placeholder="e.g. abc@example.com" autocomplete="off" />
+                </div>
+                <div class="hotel-contact-buttons">
+                  <button type="button" class="hotel-add-btn" title="Add Email Contact"
+                    onclick="addEmailRow()">&#43;</button>
+                  <button type="button" class="hotel-remove-btn" title="Remove Email Contact"
+                    onclick="removeRow(this)">&#8722;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Contacts -->
+          <div class="hotel-grid">
+            <div class="hotel-group">
+              <h4>Phone Contacts</h4>
+              <div class="hotel-row">
+                <div class="hotel-cell">
+                  <input type="text" name="phoneName[]" placeholder="Enter Address" autocomplete="off" />
+                </div>
+                <div class="hotel-cell">
+                  <input type="tel" name="phone[]" placeholder="+975 12345678" autocomplete="off" />
+                </div>
+                <div class="hotel-contact-buttons">
+                  <button type="button" class="hotel-add-btn" title="Add Phone Contact"
+                    onclick="addPhoneRow()">&#43;</button>
+                  <button type="button" class="hotel-remove-btn" title="Remove Phone Contact"
+                    onclick="removeRow(this)">&#8722;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rate Table & Categories -->
+          <div class="hotel-group">
+            <h4>Add Hotel Rates</h4>
+            <fieldset class="hotel-rate-categories">
+              <div class="hotel-checkbox-group">
+                <label><input type="checkbox" name="rateCategory" value="Regional" /> Regional</label>
+                <label><input type="checkbox" name="rateCategory" value="International" /> International</label>
+                <label><input type="checkbox" name="rateCategory" value="Asian" /> Asian</label>
+                <label><input type="checkbox" name="rateCategory" value="Others" /> Others</label>
+              </div>
+            </fieldset>
+
+            <!-- Scrollable Table Wrapper -->
+            <div class="hotel-rate-table-container">
+              <table class="hotel-rate-table">
+                <thead>
+                  <tr>
+                    <th colspan="2">Rates Validity</th>
+                    <th rowspan="2">Room Types</th>
+                    <th rowspan="2">No. of Rooms</th>
+                    <th colspan="5">EP</th>
+                    <th colspan="5">CP</th>
+                    <th colspan="5">MAP</th>
+                    <th colspan="5">AP</th>
+                    <th rowspan="2">Remarks</th>
+                  </tr>
+                  <tr>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Dbl</th>
+                    <th>Sgl</th>
+                    <th>EB</th>
+                    <th>CWB</th>
+                    <th>CNB</th>
+                    <th>Dbl</th>
+                    <th>Sgl</th>
+                    <th>EB</th>
+                    <th>CWB</th>
+                    <th>CNB</th>
+                    <th>Dbl</th>
+                    <th>Sgl</th>
+                    <th>EB</th>
+                    <th>CWB</th>
+                    <th>CNB</th>
+                    <th>Dbl</th>
+                    <th>Sgl</th>
+                    <th>EB</th>
+                    <th>CWB</th>
+                    <th>CNB</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="date" name="rateFrom[]" /></td>
+                    <td><input type="date" name="rateTo[]" /></td>
+                    <td><input type="text" name="roomType[]" placeholder="Room Type" /></td>
+                    <td><input type="number" name="roomQty[]" value="0" min="0" /></td>
+                    <td><input type="text" name="epDbl[]" /></td>
+                    <td><input type="text" name="epSgl[]" /></td>
+                    <td><input type="text" name="epEb[]" /></td>
+                    <td><input type="text" name="epCwb[]" /></td>
+                    <td><input type="text" name="epCnb[]" /></td>
+                    <td><input type="text" name="cpDbl[]" /></td>
+                    <td><input type="text" name="cpSgl[]" /></td>
+                    <td><input type="text" name="cpEb[]" /></td>
+                    <td><input type="text" name="cpCwb[]" /></td>
+                    <td><input type="text" name="cpCnb[]" /></td>
+                    <td><input type="text" name="mapDbl[]" /></td>
+                    <td><input type="text" name="mapSgl[]" /></td>
+                    <td><input type="text" name="mapEb[]" /></td>
+                    <td><input type="text" name="mapCwb[]" /></td>
+                    <td><input type="text" name="mapCnb[]" /></td>
+                    <td><input type="text" name="apDbl[]" /></td>
+                    <td><input type="text" name="apSgl[]" /></td>
+                    <td><input type="text" name="apEb[]" /></td>
+                    <td><input type="text" name="apCwb[]" /></td>
+                    <td><input type="text" name="apCnb[]" /></td>
+                    <td><textarea name="rateRemarks[]" rows="2" placeholder="Remarks"></textarea></td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- Add Rate Row Button -->
+              <div class="Addraterow">
+                <button type="button" title="Add Rate Row" onclick="addRateRow()" class="icon-btn">+</button>
+              </div>
+            </div>
+          </div>
+          <!-- Form Buttons -->
+          <div class="form-buttons">
+            <button type="button" class="cancel-btn" id="hotel-cancel-btn">Cancel</button>
+            <button type="submit" class="save-btn" id="hotel-save-btn">Save</button>
+          </div>
+        </form>
+        <!-- Hotel Data Table -->
+        <div class="guide-table-container">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>SI No</th>
+                <th>Name of Hotel</th>
+                <th>Phone Number</th>
+                <th>TCB Rating</th>
+                <th>Hotel Location</th>
+                <th>Mail Address</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="hotel-saved-table-body"></tbody>
+          </table>
+          <div class="nextandpreviousbht">
+            <button id="prevPageBtn" class="btn btn-outline-secondary">Previous</button>
+            <button id="nextPageBtn" class="btn btn-outline-secondary">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUP CHAT SECTION -->
+      <section id="groupChart" class="section">
+        <div class="vehicles-header">
+          <hr>
+          <div class="search-controls">
+            <div class="search-box">
+              <span class="material-icons">search</span>
+              <input type="text" id="searchByGroupName" placeholder="Search by Group Name">
+            </div>
+            <button class="add-vehicle-btn" onclick="toggleForm('neptuneGroupChartForm')">
+              <span class="material-icons">add</span> Add New Group
+            </button>
+          </div>
+        </div>
+        <!-- Group Chart Form -->
+        <div id="neptuneGroupChartForm">
+          <section>
+            <center>
+              <h3>Basic Details</h3>
+            </center>
+            <hr>
+            <div class="neptune-row">
+              <div class="neptune-group">
+                <label for="neptuneFileNo">File No</label>
+                <input type="text" id="neptuneFileNo" placeholder="File Number">
+              </div>
+              <div class="neptune-group">
+                <label for="neptuneGroupName">Group Name</label>
+                <input type="text" id="neptuneGroupName" placeholder="Enter group name">
+              </div>
+              <div class="neptune-group">
+                <label for="neptuneCompany">Company</label>
+                <select id="neptuneCompany">
+                  <option value="">Select Company</option>
+                  <option value="Norfund">Naptune Holiday Travel</option>
+                  <option value="Your Holiday Travel">Ideal Creations Travel</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="neptune-group">
+                <label for="neptuneDateofConfrmtn">Date of Confirmation</label>
+                <input type="date" id="neptuneDateofConfrmtn">
+              </div>
+          </section>
+          <section><br>
+            <!-- Pax Info Grid Format Based on Image -->
+            <section><br>
+
+              <div class="pax-table-wrapper">
+                <table class="pax-info-table">
+                  <thead>
+                    <tr>
+                      <th></th>
+                      <th>Adults (12+)</th>
+                      <th>Kids (6–12 Yrs)</th>
+                      <th>Kids (5 & Below)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Regional</strong></td>
+                      <td><input type="number" id="adultsRegional" placeholder="0"></td>
+                      <td><input type="number" id="kids6to12Regional" placeholder="0"></td>
+                      <td><input type="number" id="kids5BelowRegional" placeholder="0"></td>
+                    </tr>
+                    <tr>
+                      <td><strong>International</strong></td>
+                      <td><input type="number" id="adultsInternational" placeholder="0"></td>
+                      <td><input type="number" id="kids6to12International" placeholder="0"></td>
+                      <td><input type="number" id="kids5BelowInternational" placeholder="0">
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Other</strong></td>
+                      <td><input type="number" id="adultsOther" placeholder="0"></td>
+                      <td><input type="number" id="kids6to12Other" placeholder="0"></td>
+                      <td><input type="number" id="kids5BelowOther" placeholder="0"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <!-- Section: Arrival & Departure -->
+            <section><br>
+              <div class="neptune-row arrival-departure-wrapper">
+                <!-- Arrival -->
+                <div class="arrival-block">
+                  <strong>Arrival Details</strong>
+                  <hr>
+                  <div class="neptune-group">
+                    <label for="neptuneArrivalDate">Date</label>
+                    <input type="date" id="neptuneArrivalDate">
+                  </div>
+                  <div class="neptune-group">
+                    <label for="neptuneArrivalTime">Arrival Time</label>
+                    <input type="time" id="neptuneArrivalTime">
+                  </div>
+                  <div class="neptune-group">
+                    <label for="neptuneArrivalPort">Port / Station</label>
+                    <input type="text" id="neptuneArrivalPort" placeholder="Port of Departure">
+                  </div>
+                  <div class="neptune-group">
+                    <label for="neptuneArrivalMode">Flight / Train / car</label>
+                    <input type="text" id="neptuneArrivalMode">
+                  </div>
+                </div>
+
+                <!-- Departure -->
+                <div class="departure-block">
+                  <strong>Departure Details</strong>
+                  <hr>
+                  <div class="neptune-group">
+                    <label for="neptuneDepartureDate">Date</label>
+                    <input type="date" id="neptuneDepartureDate">
+                  </div>
+                  <div class="neptune-group">
+                    <label for="neptuneDepartureTime">Departure Time</label>
+                    <input type="time" id="neptuneDepartureTime">
+                  </div>
+                  <div class="neptune-group">
+                    <label for="neptuneDeparturePort">Port / Station</label>
+                    <input type="text" id="neptuneDeparturePort" placeholder="Port of Arrival">
+                  </div>
+                  <div class="neptune-group">
+                    <label for="neptuneDepartureMode">Flight / Train / car</label>
+                    <input type="text" id="neptuneDepartureMode">
+                  </div>
+                </div>
+              </div>
+            </section>
+            <!-- Section: Tabs -->
+            <section>
+              <h3>Additional Info</h3>
+              <div>
+                <button class="tab-btn" data-target="ServiceInclusion">Hotel Allocation</button>
+                <button class="tab-btn" data-target="GuideVehicleSection">Guide & Vehicle Allocation</button>
+                <button class="tab-btn" data-target="OtherServicesSection">Other Services</button>
+                <button class="tab-btn" data-target="PermitVisaSection">Permit & Visa</button>
+                <button class="tab-btn" data-target="DocumentSection">Document</button>
+                <button class="tab-btn" data-target="DailyItinerarySection">Daily/Itinerary Update</button>
+              </div>
+            </section>
+            <section id="ServiceInclusion" class="section-tab">
+              <div class="checkbox-group">
+                <label><input type="checkbox" name="rateCategory" value="Regional" />Thimphu</label>
+                <label><input type="checkbox" name="rateCategory" value="International" />Phuntsholing</label>
+                <label><input type="checkbox" name="rateCategory" value="Special" />Paro</label>
+                <label><input type="checkbox" name="rateCategory" value="Special" />Wangdiphodrang</label>
+                <label><input type="checkbox" name="rateCategory" value="Special" />Punakha</label>
+                <label><input type="checkbox" name="rateCategory" value="Special" />Gangtey/Phobjikha</label>
+                <label><input type="checkbox" name="rateCategory" value="Special" />Haa</label>
+                <label><input type="checkbox" name="rateCategory" value="Special" />Bumthang</label>
+                <label><input type="checkbox" name="rateCategory" value="Special" />Trashigang</label>
+
+              </div>
+              <div class="neptune-row">
+                <div class="neptune-group form-group">
+                  <label>Hotel Name</label>
+                  <input type="text" placeholder="Enter hotel name" />
+                </div>
+                <div class="neptune-group form-group">
+                  <label>Check-In Date</label>
+                  <input type="date" id="checkInDate" onchange="updateNights()" />
+                </div>
+                <div class="neptune-group form-group">
+                  <label>Check-Out Date</label>
+                  <input type="date" id="checkOutDate" onchange="updateNights()" />
+                </div>
+                <div class="neptune-group form-group">
+                  <label>No. of Nights</label>
+                  <input type="number" id="noOfNights" placeholder="0" readonly />
+                </div>
+                <div class="neptune-group form-group">
+                  <label>Room Type</label>
+                  <select>
+                    <option>Select Room Type</option>
+                    <option>Twin</option>
+                    <option>DBL</option>
+                    <option>SGL</option>
+                    <option>EB</option>
+                    <option>CWB</option>
+                    <option>CNB</option>
+                    <option>Day-Bed</option>
+                    <option>Child FOC</option>
+                  </select>
+                </div>
+                <div class="neptune-group form-group">
+                  <label>QTY (Rooms)</label>
+                  <input type="number" placeholder="Number of rooms" />
+                </div>
+                <div class="neptune-group form-group">
+                  <label>Meal Plan</label>
+                  <select>
+                    <option>Select Meal Plan</option>
+                    <option>MAP (Breakfast + Dinner)</option>
+                    <option>AP (All Meals)</option>
+                    <option>CP (Only Breakfast)</option>
+                    <option>No Meals</option>
+                  </select>
+                </div>
+                <div class="neptune-group form-group">
+                  <label>Select Traveller</label>
+                  <select>
+                    <option>Select Traveller</option>
+                    <option>Regional</option>
+                    <option>International</option>
+                    <option>Others</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+            <!-- Section: Form Buttons -->
+            <section class="neptune-buttons">
+              <button class="neptune-submit-btn">Save</button>
+              <button class="neptune-cancel-btn">Cancel</button>
+            </section>
+        </div>
+
+        <!-- Group Chart Table -->
+        <div class="group-chart-scroll">
+          <table class="neptune-table group-chart-table">
+            <thead>
+              <tr>
+                <th>Sl. No</th>
+                <th>File No</th>
+                <th>Group Name</th>
+                <th>Company</th>
+                <th>Date of Confirmation</th>
+                <th>No of Pax Reginal</th>
+                <th>No of Pax international</th>
+                <th>Adults (12+)</th>
+                <th>Kids (12 & below)</th>
+                <th>Total Pax</th>
+                <th>Room Booking</th>
+                <th>Arrival Date</th>
+                <th>Arrival Flight Time</th>
+                <th>Port / Station</th>
+                <th>Flight / Train / car</th>
+                <th>Departure Date</th>
+                <th>Departure Flight Time</th>
+                <th>Port / Station</th>
+                <th>Flight / Train / car</th>
+                <th>Nights</th>
+                <th>Hotel</th>
+                <th>Guide</th>
+                <th>Contact</th>
+                <th>Professional</th>
+                <th>License No.</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Bhutan Vehicle</th>
+                <th>Driver Name</th>
+                <th>Driver Contact</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Remark of Tours</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="neptuneGroupChartList"></tbody>
+          </table>
+        </div>
+      </section>
+      <script src="app.js"></script>
+      <script src="user.js"></script>
+      <script src="hotel.js"></script>
+      <script src="groupchart.js"></script>
+      <script src="guide.js"></script>
+      <script src="vehicle.js"></script>
+</body>
+
+</html>

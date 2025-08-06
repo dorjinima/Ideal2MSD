@@ -1,0 +1,397 @@
+/* ===== Section & Title ===== */
+#user1ManageUsers {
+  padding: 20px;
+  background-color: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-family: Arial, sans-serif;
+  color: #333;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+#user1ManageUsers .section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0d47a1;
+}
+
+#user1ManageUsers .section-title .material-icons {
+  font-size: 2.2rem;
+}
+
+/* ===== Add Button ===== */
+#user1AddBtn {
+  background-color: #0d47a1;
+  color: white;
+  border-radius: 6px;
+  padding: 10px 18px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+#user1AddBtn:hover {
+  background-color: #083972;
+}
+
+/* ===== User Form Container ===== */
+.user1-form-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.12);
+  margin-bottom: 30px;
+  display: none; /* toggled with JS */
+}
+
+/* ===== Form Card ===== */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== Form Grid (4 in one line) ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columns */
+  gap: 20px;
+}
+
+/* ===== Form Group ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.form-group label span {
+  color: #e74c3c;
+  margin-left: 4px;
+}
+
+/* ===== Inputs ===== */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+input:focus {
+  border-color: #0d47a1;
+  outline: none;
+}
+
+/* ===== Password Wrapper ===== */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  flex-grow: 1;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #0d47a1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  user-select: none;
+}
+
+.toggle-password:hover {
+  color: #083972;
+}
+
+/* ===== Checkbox Inline ===== */
+.checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  user-select: none;
+}
+
+.checkbox-inline input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ===== Permissions Section ===== */
+.full-width {
+  width: 100%;
+}
+
+.permissions {
+  margin-top: 10px;
+}
+
+.select-all {
+  background-color: #0d47a1;
+  color: white;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 12px;
+  user-select: none;
+}
+
+.select-all:hover,
+.select-all:focus {
+  background-color: #083972;
+  outline: none;
+}
+
+.checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-weight: 500;
+  color: #34495e;
+}
+
+.checkbox-grid label {
+  min-width: 160px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-grid input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ===== Status Toggle ===== */
+.status-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: #2c3e50;
+  user-select: none;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 34px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background-color: #27ae60;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+#user1StatusText {
+  font-weight: 600;
+  color: #27ae60;
+}
+
+/* ===== Form Action Buttons ===== */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.form-actions button {
+  min-width: 110px;
+  font-size: 1rem;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-danger {
+  background-color: #f44336;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #d32f2f;
+}
+
+.btn-success {
+  background-color: #0d47a1;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #083972;
+}
+
+/* ===== Table Styles ===== */
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 30px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.1);
+}
+
+.user1-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.user1-table thead {
+  background-color: #0d47a1;
+  color: white;
+}
+
+.user1-table th,
+.user1-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.user1-table th:last-child,
+.user1-table td:last-child {
+  border-right: none;
+}
+
+.user1-table tbody tr:hover {
+  background-color: #f0f8ff;
+}
+
+.user1-table button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.user1-table button.btn-primary {
+  background-color: #0d47a1;
+  color: white;
+}
+
+.user1-table button.btn-primary:hover {
+  background-color: #083972;
+}
+
+.user1-table button.btn-danger {
+  background-color: #f44336;
+  color: white;
+}
+
+.user1-table button.btn-danger:hover {
+  background-color: #d32f2f;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 1024px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkbox-grid {
+    flex-direction: column;
+  }
+
+  .user1-table thead {
+    display: none;
+  }
+
+  .user1-table tbody tr {
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .user1-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 10px 14px;
+  }
+
+  .user1-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #0d47a1;
+  }
+}

@@ -1,0 +1,420 @@
+/* ===== Section Background & Title ===== */
+#hotelSection {
+  padding: 20px;
+  background-color: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-family: Arial, sans-serif;
+  color: #333;
+  max-width: 1200px;
+  margin: auto;
+}
+
+#hotelSection .section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0d47a1;
+}
+
+#hotelSection .section-title .material-icons {
+  font-size: 28px;
+  color: inherit;
+}
+
+/* ===== Controls: Search + Add Button ===== */
+.hotel-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.hotel-controls .search-group {
+  display: flex;
+  gap: 0;
+  flex-grow: 1;
+  max-width: 500px;
+}
+
+#searchHotel {
+  height: 38px;
+  padding: 0 12px;
+  font-size: 1rem;
+  border-radius: 6px 0 0 6px;
+  border: 1px solid #ccc;
+  border-right: none;
+  outline: none;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+#searchHotel:focus {
+  border-color: #0d47a1;
+}
+
+.Hotelbhty {
+  padding: 0 18px;
+  height: 38px;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  background-color: #0d47a1;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.Hotelbhty:hover {
+  background-color: #083972;
+}
+
+/* ===== Hotel Form ===== */
+.hotel-bht {
+  background: #fff;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+/* ===== Input Grid ===== */
+.hotel-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.hotel-group {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-group h4 {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  color: #333;
+  font-weight: 600;
+}
+
+/* ===== Input Fields ===== */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0d47a1;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ===== Contact Rows (Email + Phone in One Line) ===== */
+.hotel-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  margin-bottom: 16px;
+}
+
+.hotel-row .hotel-cell {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Wrap input and buttons on same line ===== */
+.input-with-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.input-with-buttons input,
+.input-with-buttons select,
+.input-with-buttons textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ===== Contact Add/Remove Buttons ===== */
+.hotel-contact-buttons {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.hotel-add-btn,
+.hotel-remove-btn {
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  line-height: 1;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hotel-add-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.hotel-remove-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.hotel-add-btn:hover {
+  background-color: #218838;
+}
+
+.hotel-remove-btn:hover {
+  background-color: #c82333;
+}
+
+/* ===== Rate Categories Box ===== */
+.hotel-rate-categories {
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 6px;
+  background-color: #f8f8f8;
+  margin: 10px 0;
+}
+
+.hotel-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.hotel-checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* ===== Scrollable Rate Table Container ===== */
+.hotel-rate-table-container {
+  max-height: 300px;
+  overflow-x: auto; /* horizontal scroll */
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* ===== Rate Table ===== */
+.hotel-rate-table th {
+  width: 150px;
+  max-width: 250px;
+  min-width: 150px;
+  box-sizing: border-box;
+  white-space: nowrap; /* prevent wrapping */
+}
+
+.hotel-rate-table th,
+.hotel-rate-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hotel-rate-table th {
+  background-color: #e3f2fd;
+  font-weight: 600;
+  color: #0d47a1;
+}
+
+.hotel-rate-table input,
+.hotel-rate-table textarea {
+  width: 100%;
+  font-size: 14px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+/* ===== Action Buttons (Save/Cancel) ===== */
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.cancel-btn,
+.save-btn {
+  padding: 10px 24px;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  min-width: 120px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.cancel-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #d32f2f;
+}
+
+.save-btn {
+  background-color: #0d47a1;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #083972;
+}
+
+/* ===== Hotel Data Table ===== */
+.guide-table-container {
+  margin-top: 30px;
+  overflow-x: auto;
+  border-radius: 10px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.guide-table th {
+  background-color: #e3f2fd;
+  font-weight: 600;
+  color: #0d47a1;
+}
+
+.guide-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.guide-table tr:hover {
+  background-color: #f1f9f6;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .hotel-grid,
+  .form-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hotel-row {
+    flex-wrap: wrap;
+  }
+
+  .hotel-row .hotel-cell {
+    flex: 1 1 100%;
+  }
+
+  .section-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hotel-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hotel-controls .search-group {
+    width: 100%;
+  }
+
+  /* Make rate table full width on small screens */
+  .hotel-rate-table {
+    width: 100% !important;
+    min-width: unset;
+  }
+}
+
+
+/* Rate table button */
+.Addraterow {
+  margin-top: 15px;
+  text-align: right; /* align buttons to the right */
+  gap: 8px;
+  display: inline-flex; /* keep buttons side by side */
+  margin-left: 350px;
+}
+
+.icon-btn {
+  background-color: #acc8e7;
+  color: white;
+  border: none;
+  width: 80px;
+  height: 32px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+.icon-btn:hover {
+  background-color: #0056b3;
+}
+
